@@ -1,7 +1,5 @@
-interface Message {
-  role: "system" | "user" | "assistant" | "tool";
-  content: string;
-}
+import type { Message } from "@/store/messages";
+import type { AiConfig } from "@/store/ai-config";
 
 interface Request {
   url: string;
@@ -63,15 +61,8 @@ export async function fetchChatCompletion(request: Request): Promise<string> {
   }
 }
 
-interface Config {
-  url: string;
-  apiKey: string;
-  model: string;
-  stream: boolean;
-}
-
-export default function useChat(config: Config) {
+export default function useChat(config: AiConfig, stream: boolean) {
   const chat = (messages: Message[]) =>
-    fetchChatCompletion({ ...config, messages });
+    fetchChatCompletion({ ...config, stream, messages });
   return chat;
 }

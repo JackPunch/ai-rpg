@@ -1,24 +1,25 @@
 import { create } from "zustand";
 
 type AiConfig = {
-  baseUrl: string;
+  url: string;
   apiKey: string;
-  modelName: string;
+  model: string;
 };
 
 type Action = {
-  updateBaseUrl: (baseUrl: AiConfig["baseUrl"]) => void;
+  updateUrl: (baseUrl: AiConfig["url"]) => void;
   updateApiKey: (apiKey: AiConfig["apiKey"]) => void;
-  updateModelName: (modelName: AiConfig["modelName"]) => void;
+  updateModel: (modelName: AiConfig["model"]) => void;
 };
 
 const useAiConfig = create<AiConfig & Action>((set) => ({
-  baseUrl: "",
+  url: "",
   apiKey: "",
-  modelName: "",
-  updateBaseUrl: (baseUrl) => set(() => ({ baseUrl: baseUrl })),
-  updateApiKey: (apiKey) => set(() => ({ apiKey: apiKey })),
-  updateModelName: (modelName) => set(() => ({ modelName: modelName })),
+  model: "",
+  updateUrl: (url) => set(() => ({ url })),
+  updateApiKey: (apiKey) => set(() => ({ apiKey })),
+  updateModel: (model) => set(() => ({ model })),
 }));
 
 export default useAiConfig;
+export type { AiConfig };
