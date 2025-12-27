@@ -13,9 +13,9 @@ type Action = {
 };
 
 const useAiConfig = create<AiConfig & Action>((set) => ({
-  url: "",
+  url: "https://api.deepseek.com/chat/completions",
   apiKey: "",
-  model: "",
+  model: "deepseek-chat",
   updateUrl: (url) => set(() => ({ url })),
   updateApiKey: (apiKey) => set(() => ({ apiKey })),
   updateModel: (model) => set(() => ({ model })),
